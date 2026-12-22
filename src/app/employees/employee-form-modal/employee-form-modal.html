@@ -1,0 +1,189 @@
+<div class="modal-backdrop" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div>
+        <h2>{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h2>
+        <p>
+          {{ isEditMode ? 'Update employee information' : 'Enter employee information' }}
+        </p>
+      </div>
+
+      <button type="button" class="close-btn" (click)="closeModal()">&times;</button>
+    </div>
+
+    <!-- Employee Form -->
+    <form #employeeNgForm="ngForm" (ngSubmit)="submitForm()" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>First Name</label>
+          <input
+            type="text"
+            name="firstName"
+            [(ngModel)]="employeeForm.firstName"
+            #firstName="ngModel"
+            required
+          />
+
+          @if (firstName.invalid && (firstName.touched || submitted)) {
+            <small class="validation-error"> First Name is required. </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Last Name</label>
+          <input
+            type="text"
+            name="lastName"
+            [(ngModel)]="employeeForm.lastName"
+            #lastName="ngModel"
+            required
+          />
+
+          @if (lastName.invalid && (lastName.touched || submitted)) {
+            <small class="validation-error"> Last Name is required. </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="employeeForm.email"
+            #email="ngModel"
+            required
+            email
+          />
+
+          @if (email.errors?.['required'] && (email.touched || submitted)) {
+            <small class="validation-error">Email is required.</small>
+          }
+
+          @if (email.errors?.['email'] && (email.touched || submitted)) {
+            <small class="validation-error">Enter a valid email address.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Department</label>
+
+          <select
+            name="departmentId"
+            [(ngModel)]="employeeForm.departmentId"
+            required
+            [disabled]="departments.length === 0"
+          >
+            <option [ngValue]="0" disabled>Select Department</option>
+
+            @for (department of departments; track department.id) {
+              <option [ngValue]="department.id">
+                {{ department.name }}
+              </option>
+            }
+          </select>
+          @if (employeeForm.departmentId <= 0 && submitted) {
+            <small class="validation-error"> Please select a department. </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Salary</label>
+          <input
+            type="number"
+            name="salary"
+            [(ngModel)]="employeeForm.salary"
+            #salary="ngModel"
+            required
+            min="1"
+          />
+
+          @if (salary.invalid && (salary.touched || submitted)) {
+            <small class="validation-error"> Enter a valid salary greater than zero. </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Joining Date</label>
+          <input type="date" name="joiningDate" [(ngModel)]="employeeForm.joiningDate" required />
+        </div>
+
+        <div class="form-group">
+          <label>Designation</label>
+          <input type="text" name="designation" [(ngModel)]="employeeForm.designation" />
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input
+            type="tel"
+            name="phoneNumber"
+            [(ngModel)]="employeeForm.phoneNumber"
+            #phoneNumber="ngModel"
+            pattern="^[0-9]{10,15}$"
+          />
+          @if (phoneNumber.invalid && (phoneNumber.touched || submitted)) {
+            <small class="validation-error"> Phone number must contain 10 to 15 digits. </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" name="dateOfBirth" [(ngModel)]="employeeForm.dateOfBirth" />
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <select name="gender" [(ngModel)]="employeeForm.gender">
+            <option [ngValue]="null">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Employment Status</label>
+          <select name="employmentStatus" [(ngModel)]="employeeForm.employmentStatus">
+            <option value="ACTIVE">Active</option>
+            <option value="INACTIVE">Inactive</option>
+            <option value="ON_LEAVE">On Leave</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Emergency Contact</label>
+          <input type="text" name="emergencyContact" [(ngModel)]="employeeForm.emergencyContact" />
+        </div>
+
+        <div class="form-group full-width">
+          <label>Address</label>
+          <textarea name="address" [(ngModel)]="employeeForm.address" rows="3"> </textarea>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="modal-actions">
+        <button
+  type="button"
+  class="cancel-btn"
+  (click)="closeModal()"
+  [disabled]="saving">
+  Cancel
+</button>
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="saving || employeeNgForm.invalid || employeeForm.departmentId <= 0"
+        >
+          @if (saving) {
+            Saving...
+          } @else {
+            {{ isEditMode ? 'Update Employee' : 'Save Employee' }}
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

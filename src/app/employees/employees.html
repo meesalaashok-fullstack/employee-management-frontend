@@ -1,0 +1,270 @@
+
+<section class="employee-page">
+
+  <!-- Page Header -->
+  <div class="section-header">
+    <div>
+      <h1>Employees</h1>
+      <p>Manage your organization employees</p>
+    </div>
+
+    <button
+      class="add-btn"
+      (click)="openEmployeeForm()"
+      [disabled]="departments().length === 0">
+      <span>+</span> Add Employee
+    </button>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-panel">
+    <div class="panel-heading">
+      <h3>Search Employees</h3>
+      <span>Find employees by name</span>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Enter employee name..."
+        [ngModel]="searchText()"
+        (ngModelChange)="searchText.set($event)"
+        (keyup.enter)="searchEmployees()">
+
+      <button
+        type="button"
+        class="search-btn"
+        (click)="searchEmployees()">
+        Search
+      </button>
+
+      <button
+        type="button"
+        class="clear-btn"
+        (click)="clearSearch()">
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-panel">
+
+    <div class="panel-heading">
+      <h3>Filter Employees</h3>
+      <span>Filter by department and salary range</span>
+    </div>
+
+    <div class="filter-fields">
+
+      <div class="filter-group">
+        <label for="departmentFilter">Department</label>
+
+        <select
+          id="departmentFilter"
+          [ngModel]="selectedDepartment()"
+          (ngModelChange)="selectedDepartment.set($event)">
+
+          <option value="">All Departments</option>
+
+          @for (department of departments(); track department.id) {
+            <option [value]="department.name">
+              {{ department.name }}
+            </option>
+          }
+
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="minSalary">Minimum Salary</label>
+
+        <input
+          id="minSalary"
+          type="number"
+          min="0"
+          placeholder="Enter minimum salary"
+          [ngModel]="minSalary()"
+          (ngModelChange)="minSalary.set($event === '' ? null : +$event)">
+      </div>
+
+      <div class="filter-group">
+        <label for="maxSalary">Maximum Salary</label>
+
+        <input
+          id="maxSalary"
+          type="number"
+          min="0"
+          placeholder="Enter maximum salary"
+          [ngModel]="maxSalary()"
+          (ngModelChange)="maxSalary.set($event === '' ? null : +$event)">
+      </div>
+
+      <div class="filter-actions">
+        <button
+          type="button"
+          class="filter-btn"
+          (click)="filterEmployees()">
+          Apply Filters
+        </button>
+
+        <button
+          type="button"
+          class="clear-filter-btn"
+          (click)="clearFilters()">
+          Clear Filters
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <!-- Employee Table -->
+  <div class="table-container">
+
+    <div class="table-heading">
+      <h3>Employee List</h3>
+      <span>{{ totalElements() }} employees</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Designation</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @if (loading()) {
+          <tr>
+            <td colspan="7" class="empty-message">
+              Loading employees...
+            </td>
+          </tr>
+        } @else {
+
+          @for (employee of employees(); track employee.id) {
+            <tr>
+              <td>{{ employee.id }}</td>
+
+              <td class="employee-name">
+                {{ employee.firstName }} {{ employee.lastName }}
+              </td>
+
+              <td>{{ employee.email }}</td>
+
+              <td>{{ employee.departmentName }}</td>
+
+              <td>{{ employee.designation || '-' }}</td>
+
+              <td>
+                <span
+                  class="status"
+                  [class.active-status]="employee.employmentStatus === 'ACTIVE'"
+                  [class.inactive-status]="employee.employmentStatus !== 'ACTIVE'">
+                  {{ formatStatus(employee.employmentStatus) }}
+                </span>
+              </td>
+
+              <td>
+                <div class="action-buttons">
+                  <button
+                    class="edit-btn"
+                    (click)="editEmployee(employee)">
+                    Edit
+                  </button>
+
+                  <button
+                    class="delete-btn"
+                    (click)="deleteEmployee(employee.id)">
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-message">
+                No employees found
+              </td>
+            </tr>
+          }
+
+        }
+
+      </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+
+      <div class="pagination-info">
+        Showing {{ employees().length }} of {{ totalElements() }} employees
+      </div>
+
+      <div class="pagination-controls">
+
+        <label for="pageSize">Rows per page:</label>
+
+        <select
+          id="pageSize"
+          [value]="pageSize()"
+          (change)="changePageSize(+$any($event.target).value)">
+
+          <option [value]="10">10</option>
+          <option [value]="20">20</option>
+          <option [value]="50">50</option>
+
+        </select>
+
+        <button
+          type="button"
+          class="pagination-btn"
+          (click)="previousPage()"
+          [disabled]="currentPage() === 0 || loading()">
+          Previous
+        </button>
+
+        <span class="page-number">
+          Page {{ currentPage() + 1 }} of {{ totalPages() }}
+        </span>
+
+        <button
+          type="button"
+          class="pagination-btn"
+          (click)="nextPage()"
+          [disabled]="currentPage() + 1 >= totalPages() || loading()">
+          Next
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Employee Form Modal -->
+@if (showEmployeeModal()) {
+  <app-employee-form-modal
+  [employee]="selectedEmployee()"
+  [departments]="departments()"
+  [saving]="savingEmployee()"
+  (save)="saveEmployee($event)"
+  (cancel)="closeEmployeeModal()">
+</app-employee-form-modal>
+}

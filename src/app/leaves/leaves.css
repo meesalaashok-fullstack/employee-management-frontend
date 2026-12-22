@@ -1,0 +1,188 @@
+.leave-page {
+  width: 100%;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.section-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #1e293b;
+}
+
+.section-header p {
+  margin-top: 8px;
+  color: #64748b;
+}
+
+button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.apply-btn {
+  background: #2563eb;
+  color: white;
+  padding: 11px 18px;
+}
+
+.apply-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Statistics */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card h3 {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-card h2 {
+  margin: 14px 0 0;
+  color: #1e293b;
+  font-size: 28px;
+}
+
+.approved-card h2 {
+  color: #16a34a;
+}
+
+.pending-card h2 {
+  color: #d97706;
+}
+
+.rejected-card h2 {
+  color: #dc2626;
+}
+
+/* Leave Table */
+
+.table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1100px;
+}
+
+thead {
+  background: #f1f5f9;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+th {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+td {
+  color: #475569;
+  font-size: 13px;
+}
+
+/* Status */
+
+.status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.approved-status {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pending-status {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rejected-status {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Action Buttons */
+
+.approve-btn {
+  background: #dcfce7;
+  color: #166534;
+  margin-right: 6px;
+}
+
+.reject-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.no-action {
+  color: #94a3b8;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

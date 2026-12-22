@@ -1,0 +1,159 @@
+<div class="modal-backdrop" (click)="closeModal()">
+
+  <div
+    class="modal-container"
+    (click)="$event.stopPropagation()">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+
+      <div>
+        <h2>Apply for Leave</h2>
+        <p>Enter your leave application details</p>
+      </div>
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="closeModal()">
+        &times;
+      </button>
+
+    </div>
+
+    <!-- Leave Application Form -->
+    <form #leaveNgForm="ngForm" (ngSubmit)="submitForm()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Employee ID</label>
+
+          <input
+            type="text"
+            name="employeeId"
+            [(ngModel)]="leaveForm.employeeId"
+            required
+            #employeeId="ngModel"
+            placeholder="Enter employee ID">
+
+          @if (employeeId.invalid && employeeId.touched) {
+            <small class="error">Employee ID is required</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Employee Name</label>
+
+          <input
+            type="text"
+            name="employeeName"
+            [(ngModel)]="leaveForm.employeeName"
+            required
+            #employeeName="ngModel"
+            placeholder="Enter employee name">
+
+          @if (employeeName.invalid && employeeName.touched) {
+            <small class="error">Employee name is required</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Leave Type</label>
+
+          <select
+            name="leaveType"
+            [(ngModel)]="leaveForm.leaveType"
+            required>
+
+            <option value="Casual Leave">Casual Leave</option>
+            <option value="Sick Leave">Sick Leave</option>
+            <option value="Earned Leave">Earned Leave</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Start Date</label>
+
+          <input
+            type="date"
+            name="startDate"
+            [(ngModel)]="leaveForm.startDate"
+            required
+            #startDate="ngModel">
+
+          @if (startDate.invalid && startDate.touched) {
+            <small class="error">Start date is required</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>End Date</label>
+
+          <input
+            type="date"
+            name="endDate"
+            [(ngModel)]="leaveForm.endDate"
+            [min]="leaveForm.startDate"
+            required
+            #endDate="ngModel">
+
+          @if (endDate.invalid && endDate.touched) {
+            <small class="error">End date is required</small>
+          }
+
+          @if (leaveForm.startDate && leaveForm.endDate && totalDays === 0) {
+            <small class="error">
+              End date must be on or after start date
+            </small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Total Leave Days</label>
+
+          <input
+            type="number"
+            [value]="totalDays"
+            readonly>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Reason for Leave</label>
+
+          <textarea
+            name="reason"
+            [(ngModel)]="leaveForm.reason"
+            required
+            rows="4"
+            placeholder="Enter reason for leave">
+          </textarea>
+        </div>
+
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeModal()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="leaveNgForm.invalid || totalDays <= 0">
+          Submit Application
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

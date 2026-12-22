@@ -1,0 +1,116 @@
+<section class="dashboard-page">
+  <div class="dashboard-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Overview of your organization</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="loading-message">Loading dashboard statistics...</div>
+  }
+
+  <!-- Error -->
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+
+      <button type="button" (click)="loadDashboardSummary()">Retry</button>
+    </div>
+  }
+
+  <!-- Statistics Cards -->
+  @if (!loading() && !errorMessage()) {
+    <div class="stats-grid">
+      @for (stat of dashboardStats(); track stat.title) {
+        <div class="stat-card">
+          <h3>{{ stat.title }}</h3>
+
+          <h2>{{ stat.value }}</h2>
+
+          <p>{{ stat.description }}</p>
+        </div>
+      }
+    </div>
+  }
+
+  <section class="analytics-section">
+  <h2>Recent Activities</h2>
+
+  @if (activitiesLoading()) {
+    <p>Loading recent activities...</p>
+  } @else if (activitiesError()) {
+    <p class="error-message">{{ activitiesError() }}</p>
+  } @else if (recentActivities().length === 0) {
+    <p>No recent activities found.</p>
+  } @else {
+    <div class="activity-list">
+      @for (activity of recentActivities(); track activity.id) {
+        <div class="activity-item">
+          <div class="activity-icon">
+            @switch (activity.activityType) {
+              @case ('EMPLOYEE_CREATED') {
+                <span>＋</span>
+              }
+              @case ('EMPLOYEE_UPDATED') {
+                <span>✎</span>
+              }
+              @case ('EMPLOYEE_DELETED') {
+                <span>×</span>
+              }
+              @default {
+                <span>•</span>
+              }
+            }
+          </div>
+
+          <div class="activity-content">
+            <strong>{{ activity.activityType.replace('_', ' ') }}</strong>
+            <p>{{ activity.description }}</p>
+            <small>{{ activity.activityTime | date:'medium' }}</small>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+  <section class="analytics-section">
+    <h2>Department-wise Employee Analytics</h2>
+
+    @if (departmentAnalyticsLoading()) {
+      <p>Loading department analytics...</p>
+    } @else if (departmentAnalyticsError()) {
+      <p class="error-message">
+        {{ departmentAnalyticsError() }}
+      </p>
+    } @else if (departmentCounts().length === 0) {
+      <p>No department analytics available.</p>
+    } @else {
+      <div class="analytics-list">
+        @for (department of departmentCounts(); track department.departmentId) {
+          <div class="analytics-item">
+            <div class="analytics-header">
+              <span>{{ department.departmentName }}</span>
+              <strong>{{ department.employeeCount }}</strong>
+            </div>
+
+            <div class="analytics-bar">
+              <div
+                class="analytics-fill"
+                [style.width.%]="
+                  departmentCounts().length > 0
+                    ? (department.employeeCount /
+                        departmentCounts().reduce((total, item) => total + item.employeeCount, 0)) *
+                      100
+                    : 0
+                "
+              ></div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</section>
