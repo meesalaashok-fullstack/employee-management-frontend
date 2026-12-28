@@ -57,8 +57,20 @@ export class EmployeeFormModal implements OnChanges {
             employmentStatus: this.employee.employmentStatus,
           }
         : this.getEmptyEmployee();
-        this.submitted = false;
+      this.submitted = false;
     }
+  }
+
+  todayDate = this.getTodayDate();
+
+  private getTodayDate(): string {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
   }
 
   get isEditMode(): boolean {

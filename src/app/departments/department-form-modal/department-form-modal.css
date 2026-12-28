@@ -88,10 +88,13 @@ form {
   font-size: 14px;
   background: white;
   font-family: inherit;
+  box-sizing: border-box;
 }
 
 .form-group textarea {
   resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
 }
 
 .form-group input:focus,
@@ -103,6 +106,51 @@ form {
 
 .full-width {
   grid-column: 1 / -1;
+}
+
+/* AI Description Generator */
+
+.description-header {
+  margin: 0;
+}
+
+.ai-generate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-generate-btn:hover {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  box-shadow: 0 3px 8px rgba(99, 102, 241, 0.25);
+  transform: translateY(-1px);
+}
+
+.ai-generate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ai-generate-btn:disabled:hover {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.ai-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
 }
 
 .error {
@@ -169,3 +217,20 @@ form {
     padding: 18px;
   }
 }
+
+  .description-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .description-header label {
+    margin: 0;
+  }
+
+  .ai-generate-btn {
+    margin-left: auto;
+  }
+

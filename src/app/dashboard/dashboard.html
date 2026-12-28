@@ -36,47 +36,6 @@
   }
 
   <section class="analytics-section">
-  <h2>Recent Activities</h2>
-
-  @if (activitiesLoading()) {
-    <p>Loading recent activities...</p>
-  } @else if (activitiesError()) {
-    <p class="error-message">{{ activitiesError() }}</p>
-  } @else if (recentActivities().length === 0) {
-    <p>No recent activities found.</p>
-  } @else {
-    <div class="activity-list">
-      @for (activity of recentActivities(); track activity.id) {
-        <div class="activity-item">
-          <div class="activity-icon">
-            @switch (activity.activityType) {
-              @case ('EMPLOYEE_CREATED') {
-                <span>＋</span>
-              }
-              @case ('EMPLOYEE_UPDATED') {
-                <span>✎</span>
-              }
-              @case ('EMPLOYEE_DELETED') {
-                <span>×</span>
-              }
-              @default {
-                <span>•</span>
-              }
-            }
-          </div>
-
-          <div class="activity-content">
-            <strong>{{ activity.activityType.replace('_', ' ') }}</strong>
-            <p>{{ activity.description }}</p>
-            <small>{{ activity.activityTime | date:'medium' }}</small>
-          </div>
-        </div>
-      }
-    </div>
-  }
-</section>
-
-  <section class="analytics-section">
     <h2>Department-wise Employee Analytics</h2>
 
     @if (departmentAnalyticsLoading()) {
@@ -113,4 +72,47 @@
       </div>
     }
   </section>
+
+  <section class="analytics-section">
+    <h2>Recent Activities</h2>
+
+    @if (activitiesLoading()) {
+      <p>Loading recent activities...</p>
+    } @else if (activitiesError()) {
+      <p class="error-message">{{ activitiesError() }}</p>
+    } @else if (recentActivities().length === 0) {
+      <p>No recent activities found.</p>
+    } @else {
+      <div class="activity-list">
+        @for (activity of recentActivities(); track activity.id) {
+          <div class="activity-item">
+            <div class="activity-icon">
+              @switch (activity.activityType) {
+                @case ('EMPLOYEE_CREATED') {
+                  <span>＋</span>
+                }
+                @case ('EMPLOYEE_UPDATED') {
+                  <span>✎</span>
+                }
+                @case ('EMPLOYEE_DELETED') {
+                  <span>×</span>
+                }
+                @default {
+                  <span>•</span>
+                }
+              }
+            </div>
+
+            <div class="activity-content">
+              <strong>{{ activity.activityType.replace('_', ' ') }}</strong>
+              <p>{{ activity.description }}</p>
+              <small>{{ activity.activityTime | date: 'medium' }}</small>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  
 </section>

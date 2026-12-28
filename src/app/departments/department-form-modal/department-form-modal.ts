@@ -5,7 +5,9 @@ import {
   Input,
   Output,
   OnChanges,
-  SimpleChanges
+  SimpleChanges,
+  inject,
+  signal
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
@@ -14,6 +16,7 @@ import {
   DepartmentRequest,
   DepartmentResponse
 } from '../../models/department-api.model';
+import { AiService } from '../../services/ai.service';
 
 @Component({
   selector: 'app-department-form-modal',
@@ -30,6 +33,11 @@ export class DepartmentFormModal implements OnChanges {
   @Output() cancel = new EventEmitter<void>();
 
   departmentForm: DepartmentRequest = this.getEmptyDepartment();
+
+  private aiService = inject(AiService);
+
+generatingDescription = signal(false);
+aiErrorMessage = signal('');
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['department']) {
@@ -60,4 +68,34 @@ export class DepartmentFormModal implements OnChanges {
       description: ''
     };
   }
+
+  generateDescription(): void {
+
+  const departmentName = this.departmentForm.name.trim();
+
+  if (!departmentName) {
+    this.aiErrorMessage.set('Please enter department name first.');
+    return;
+  }
+
+  this.generatingDescription.set(true);
+  this.aiErrorMessage.set('');
+
+  this.aiService.generateDepartmentDescription(departmentName)
+    .subscribe({
+      next: (response) => {
+        this.departmentForm.description = response.description;
+        this.generatingDescription.set(false);
+      },
+      error: (error) => {
+        console.error('AI Description Error:', error);
+
+        this.aiErrorMessage.set(
+          'Unable to generate description. Please try again.'
+        );
+
+        this.generatingDescription.set(false);
+      }
+    });
+}
 }

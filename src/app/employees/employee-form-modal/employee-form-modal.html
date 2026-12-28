@@ -104,8 +104,27 @@
         </div>
 
         <div class="form-group">
-          <label>Joining Date</label>
-          <input type="date" name="joiningDate" [(ngModel)]="employeeForm.joiningDate" required />
+          <label for="joiningDate">Joining Date *</label>
+
+          <input
+            type="date"
+            id="joiningDate"
+            name="joiningDate"
+            [(ngModel)]="employeeForm.joiningDate"
+            [max]="todayDate"
+            #joiningDate="ngModel"
+            required
+          />
+
+          @if (joiningDate.invalid && (joiningDate.touched || employeeNgForm.submitted)) {
+            @if (joiningDate.errors?.['required']) {
+              <small class="validation-error">Joining date is required.</small>
+            }
+
+            @if (joiningDate.errors?.['max']) {
+              <small class="validation-error"> Joining date cannot be in the future. </small>
+            }
+          }
         </div>
 
         <div class="form-group">
@@ -129,7 +148,18 @@
 
         <div class="form-group">
           <label>Date of Birth</label>
-          <input type="date" name="dateOfBirth" [(ngModel)]="employeeForm.dateOfBirth" />
+
+          <input
+            type="date"
+            name="dateOfBirth"
+            [(ngModel)]="employeeForm.dateOfBirth"
+            #dateOfBirth="ngModel"
+            [max]="todayDate"
+          />
+
+          @if (dateOfBirth.errors?.['max'] && (dateOfBirth.touched || submitted)) {
+            <small class="validation-error"> Date of birth must be in the past. </small>
+          }
         </div>
 
         <div class="form-group">
@@ -164,13 +194,9 @@
 
       <!-- Footer Actions -->
       <div class="modal-actions">
-        <button
-  type="button"
-  class="cancel-btn"
-  (click)="closeModal()"
-  [disabled]="saving">
-  Cancel
-</button>
+        <button type="button" class="cancel-btn" (click)="closeModal()" [disabled]="saving">
+          Cancel
+        </button>
 
         <button
           type="submit"
